@@ -1,0 +1,6 @@
+{
+    "number_of_classes": 101,
+    "validation_images": 20200,
+    "validation_accuracy": 0.49782177805900574,
+    "validation_loss": 2.0068066120147705
+}

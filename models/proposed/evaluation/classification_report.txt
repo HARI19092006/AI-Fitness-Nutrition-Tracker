@@ -1,0 +1,117 @@
+AE-MobileNetV2 Evaluation Results
+============================================================
+
+Accuracy : 0.6109 (61.09%)
+Precision: 0.6151 (61.51%)
+Recall   : 0.6109 (61.09%)
+F1-Score : 0.6086 (60.86%)
+
+Classification Report
+============================================================
+                         precision    recall  f1-score   support
+
+              apple_pie       0.32      0.28      0.30       200
+         baby_back_ribs       0.59      0.62      0.61       200
+                baklava       0.63      0.62      0.63       200
+         beef_carpaccio       0.69      0.66      0.68       200
+           beef_tartare       0.61      0.50      0.55       200
+             beet_salad       0.50      0.52      0.51       200
+               beignets       0.75      0.78      0.76       200
+               bibimbap       0.68      0.90      0.77       200
+          bread_pudding       0.38      0.36      0.37       200
+      breakfast_burrito       0.55      0.58      0.57       200
+             bruschetta       0.50      0.39      0.44       200
+           caesar_salad       0.62      0.68      0.65       200
+                cannoli       0.66      0.74      0.70       200
+          caprese_salad       0.50      0.56      0.53       200
+            carrot_cake       0.68      0.56      0.62       200
+                ceviche       0.42      0.35      0.38       200
+           cheese_plate       0.59      0.61      0.60       200
+             cheesecake       0.45      0.42      0.44       200
+          chicken_curry       0.48      0.44      0.46       200
+     chicken_quesadilla       0.57      0.56      0.57       200
+          chicken_wings       0.68      0.67      0.67       200
+         chocolate_cake       0.54      0.57      0.55       200
+       chocolate_mousse       0.32      0.39      0.35       200
+                churros       0.72      0.72      0.72       200
+           clam_chowder       0.72      0.75      0.74       200
+          club_sandwich       0.71      0.70      0.71       200
+             crab_cakes       0.45      0.37      0.41       200
+           creme_brulee       0.76      0.69      0.72       200
+          croque_madame       0.68      0.62      0.65       200
+              cup_cakes       0.64      0.74      0.69       200
+           deviled_eggs       0.78      0.65      0.70       200
+                 donuts       0.65      0.60      0.63       200
+              dumplings       0.90      0.78      0.83       200
+                edamame       0.96      0.96      0.96       200
+          eggs_benedict       0.65      0.70      0.67       200
+              escargots       0.77      0.67      0.71       200
+                falafel       0.67      0.46      0.54       200
+           filet_mignon       0.38      0.43      0.41       200
+         fish_and_chips       0.62      0.65      0.64       200
+              foie_gras       0.29      0.46      0.35       200
+           french_fries       0.74      0.82      0.78       200
+      french_onion_soup       0.68      0.70      0.69       200
+           french_toast       0.61      0.47      0.53       200
+         fried_calamari       0.82      0.62      0.71       200
+             fried_rice       0.72      0.66      0.69       200
+          frozen_yogurt       0.71      0.83      0.77       200
+           garlic_bread       0.69      0.53      0.60       200
+                gnocchi       0.51      0.41      0.45       200
+            greek_salad       0.60      0.67      0.63       200
+grilled_cheese_sandwich       0.44      0.48      0.46       200
+         grilled_salmon       0.40      0.49      0.44       200
+              guacamole       0.76      0.83      0.79       200
+                  gyoza       0.61      0.60      0.61       200
+              hamburger       0.57      0.70      0.63       200
+      hot_and_sour_soup       0.73      0.87      0.79       200
+                hot_dog       0.74      0.70      0.72       200
+       huevos_rancheros       0.40      0.41      0.40       200
+                 hummus       0.64      0.33      0.43       200
+              ice_cream       0.48      0.56      0.51       200
+                lasagna       0.48      0.49      0.49       200
+         lobster_bisque       0.68      0.76      0.72       200
+  lobster_roll_sandwich       0.77      0.61      0.68       200
+    macaroni_and_cheese       0.68      0.64      0.65       200
+               macarons       0.79      0.86      0.82       200
+              miso_soup       0.75      0.86      0.80       200
+                mussels       0.74      0.83      0.78       200
+                 nachos       0.65      0.57      0.61       200
+               omelette       0.41      0.30      0.35       200
+            onion_rings       0.75      0.86      0.80       200
+                oysters       0.75      0.81      0.78       200
+               pad_thai       0.69      0.80      0.74       200
+                 paella       0.66      0.64      0.65       200
+               pancakes       0.61      0.63      0.62       200
+            panna_cotta       0.44      0.59      0.50       200
+            peking_duck       0.56      0.57      0.57       200
+                    pho       0.81      0.78      0.79       200
+                  pizza       0.77      0.76      0.76       200
+              pork_chop       0.30      0.33      0.31       200
+                poutine       0.60      0.84      0.70       200
+              prime_rib       0.67      0.67      0.67       200
+   pulled_pork_sandwich       0.61      0.41      0.49       200
+                  ramen       0.55      0.69      0.61       200
+                ravioli       0.37      0.31      0.34       200
+        red_velvet_cake       0.79      0.69      0.73       200
+                risotto       0.48      0.57      0.52       200
+                 samosa       0.58      0.72      0.65       200
+                sashimi       0.73      0.78      0.76       200
+               scallops       0.41      0.47      0.44       200
+          seaweed_salad       0.74      0.86      0.80       200
+       shrimp_and_grits       0.43      0.61      0.50       200
+    spaghetti_bolognese       0.79      0.69      0.74       200
+    spaghetti_carbonara       0.84      0.81      0.82       200
+           spring_rolls       0.68      0.60      0.64       200
+                  steak       0.37      0.20      0.26       200
+   strawberry_shortcake       0.68      0.58      0.63       200
+                  sushi       0.67      0.51      0.58       200
+                  tacos       0.49      0.46      0.48       200
+               takoyaki       0.79      0.61      0.69       200
+               tiramisu       0.54      0.55      0.54       200
+           tuna_tartare       0.38      0.35      0.37       200
+                waffles       0.69      0.62      0.65       200
+
+               accuracy                           0.61     20200
+              macro avg       0.62      0.61      0.61     20200
+           weighted avg       0.62      0.61      0.61     20200

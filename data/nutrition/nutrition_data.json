@@ -1,0 +1,709 @@
+{
+    "apple_pie": {
+        "serving_size": "100g",
+        "calories": 237,
+        "protein": 2.4,
+        "carbohydrates": 34.0,
+        "fat": 11.0
+    },
+    "baby_back_ribs": {
+        "serving_size": "100g",
+        "calories": 250,
+        "protein": 20.0,
+        "carbohydrates": 0.0,
+        "fat": 18.0
+    },
+    "baklava": {
+        "serving_size": "100g",
+        "calories": 428,
+        "protein": 6.0,
+        "carbohydrates": 52.0,
+        "fat": 22.0
+    },
+    "beef_carpaccio": {
+        "serving_size": "100g",
+        "calories": 180,
+        "protein": 20.0,
+        "carbohydrates": 0.0,
+        "fat": 10.0
+    },
+    "beef_tartare": {
+        "serving_size": "100g",
+        "calories": 200,
+        "protein": 22.0,
+        "carbohydrates": 0.0,
+        "fat": 12.0
+    },
+    "beet_salad": {
+        "serving_size": "100g",
+        "calories": 43,
+        "protein": 1.6,
+        "carbohydrates": 9.6,
+        "fat": 0.2
+    },
+    "beignets": {
+        "serving_size": "100g",
+        "calories": 310,
+        "protein": 6.0,
+        "carbohydrates": 35.0,
+        "fat": 17.0
+    },
+    "bibimbap": {
+        "serving_size": "100g",
+        "calories": 120,
+        "protein": 4.0,
+        "carbohydrates": 18.0,
+        "fat": 3.0
+    },
+    "bread_pudding": {
+        "serving_size": "100g",
+        "calories": 200,
+        "protein": 6.0,
+        "carbohydrates": 30.0,
+        "fat": 6.0
+    },
+    "breakfast_burrito": {
+        "serving_size": "100g",
+        "calories": 180,
+        "protein": 8.0,
+        "carbohydrates": 20.0,
+        "fat": 7.0
+    },
+    "bruschetta": {
+        "serving_size": "100g",
+        "calories": 150,
+        "protein": 4.0,
+        "carbohydrates": 20.0,
+        "fat": 5.0
+    },
+    "caesar_salad": {
+        "serving_size": "100g",
+        "calories": 120,
+        "protein": 4.0,
+        "carbohydrates": 8.0,
+        "fat": 8.0
+    },
+    "cannoli": {
+        "serving_size": "100g",
+        "calories": 350,
+        "protein": 8.0,
+        "carbohydrates": 35.0,
+        "fat": 20.0
+    },
+    "caprese_salad": {
+        "serving_size": "100g",
+        "calories": 80,
+        "protein": 4.0,
+        "carbohydrates": 4.0,
+        "fat": 5.0
+    },
+    "carrot_cake": {
+        "serving_size": "100g",
+        "calories": 350,
+        "protein": 4.0,
+        "carbohydrates": 45.0,
+        "fat": 17.0
+    },
+    "ceviche": {
+        "serving_size": "100g",
+        "calories": 100,
+        "protein": 15.0,
+        "carbohydrates": 5.0,
+        "fat": 2.0
+    },
+    "cheesecake": {
+        "serving_size": "100g",
+        "calories": 320,
+        "protein": 6.0,
+        "carbohydrates": 30.0,
+        "fat": 20.0
+    },
+    "cheese_plate": {
+        "serving_size": "100g",
+        "calories": 300,
+        "protein": 20.0,
+        "carbohydrates": 2.0,
+        "fat": 24.0
+    },
+    "chicken_curry": {
+        "serving_size": "100g",
+        "calories": 150,
+        "protein": 15.0,
+        "carbohydrates": 8.0,
+        "fat": 6.0
+    },
+    "chicken_quesadilla": {
+        "serving_size": "100g",
+        "calories": 200,
+        "protein": 12.0,
+        "carbohydrates": 15.0,
+        "fat": 10.0
+    },
+    "chicken_wings": {
+        "serving_size": "100g",
+        "calories": 250,
+        "protein": 20.0,
+        "carbohydrates": 0.0,
+        "fat": 18.0
+    },
+    "chocolate_cake": {
+        "serving_size": "100g",
+        "calories": 380,
+        "protein": 5.0,
+        "carbohydrates": 50.0,
+        "fat": 18.0
+    },
+    "chocolate_mousse": {
+        "serving_size": "100g",
+        "calories": 280,
+        "protein": 4.0,
+        "carbohydrates": 25.0,
+        "fat": 18.0
+    },
+    "churros": {
+        "serving_size": "100g",
+        "calories": 300,
+        "protein": 4.0,
+        "carbohydrates": 35.0,
+        "fat": 15.0
+    },
+    "clam_chowder": {
+        "serving_size": "100g",
+        "calories": 80,
+        "protein": 6.0,
+        "carbohydrates": 8.0,
+        "fat": 2.0
+    },
+    "club_sandwich": {
+        "serving_size": "100g",
+        "calories": 200,
+        "protein": 12.0,
+        "carbohydrates": 20.0,
+        "fat": 8.0
+    },
+    "crab_cakes": {
+        "serving_size": "100g",
+        "calories": 180,
+        "protein": 15.0,
+        "carbohydrates": 8.0,
+        "fat": 10.0
+    },
+    "creme_brulee": {
+        "serving_size": "100g",
+        "calories": 250,
+        "protein": 4.0,
+        "carbohydrates": 25.0,
+        "fat": 15.0
+    },
+    "croque_madame": {
+        "serving_size": "100g",
+        "calories": 300,
+        "protein": 15.0,
+        "carbohydrates": 20.0,
+        "fat": 18.0
+    },
+    "cup_cakes": {
+        "serving_size": "100g",
+        "calories": 350,
+        "protein": 4.0,
+        "carbohydrates": 45.0,
+        "fat": 16.0
+    },
+    "deviled_eggs": {
+        "serving_size": "100g",
+        "calories": 200,
+        "protein": 12.0,
+        "carbohydrates": 2.0,
+        "fat": 16.0
+    },
+    "donuts": {
+        "serving_size": "100g",
+        "calories": 400,
+        "protein": 5.0,
+        "carbohydrates": 45.0,
+        "fat": 22.0
+    },
+    "dumplings": {
+        "serving_size": "100g",
+        "calories": 150,
+        "protein": 8.0,
+        "carbohydrates": 20.0,
+        "fat": 4.0
+    },
+    "edamame": {
+        "serving_size": "100g",
+        "calories": 121,
+        "protein": 11.9,
+        "carbohydrates": 8.91,
+        "fat": 5.2
+    },
+    "eggs_benedict": {
+        "serving_size": "100g",
+        "calories": 250,
+        "protein": 12.0,
+        "carbohydrates": 8.0,
+        "fat": 18.0
+    },
+    "escargots": {
+        "serving_size": "100g",
+        "calories": 120,
+        "protein": 15.0,
+        "carbohydrates": 2.0,
+        "fat": 5.0
+    },
+    "falafel": {
+        "serving_size": "100g",
+        "calories": 200,
+        "protein": 8.0,
+        "carbohydrates": 25.0,
+        "fat": 8.0
+    },
+    "filet_mignon": {
+        "serving_size": "100g",
+        "calories": 200,
+        "protein": 25.0,
+        "carbohydrates": 0.0,
+        "fat": 10.0
+    },
+    "fish_and_chips": {
+        "serving_size": "100g",
+        "calories": 300,
+        "protein": 15.0,
+        "carbohydrates": 25.0,
+        "fat": 15.0
+    },
+    "foie_gras": {
+        "serving_size": "100g",
+        "calories": 400,
+        "protein": 8.0,
+        "carbohydrates": 2.0,
+        "fat": 40.0
+    },
+    "french_fries": {
+        "serving_size": "100g",
+        "calories": 320,
+        "protein": 4.0,
+        "carbohydrates": 40.0,
+        "fat": 15.0
+    },
+    "french_onion_soup": {
+        "serving_size": "100g",
+        "calories": 100,
+        "protein": 6.0,
+        "carbohydrates": 12.0,
+        "fat": 3.0
+    },
+    "french_toast": {
+        "serving_size": "100g",
+        "calories": 200,
+        "protein": 8.0,
+        "carbohydrates": 25.0,
+        "fat": 8.0
+    },
+    "fried_calamari": {
+        "serving_size": "100g",
+        "calories": 250,
+        "protein": 15.0,
+        "carbohydrates": 15.0,
+        "fat": 15.0
+    },
+    "fried_rice": {
+        "serving_size": "100g",
+        "calories": 180,
+        "protein": 6.0,
+        "carbohydrates": 30.0,
+        "fat": 4.0
+    },
+    "frozen_yogurt": {
+        "serving_size": "100g",
+        "calories": 120,
+        "protein": 3.0,
+        "carbohydrates": 20.0,
+        "fat": 3.0
+    },
+    "garlic_bread": {
+        "serving_size": "100g",
+        "calories": 300,
+        "protein": 8.0,
+        "carbohydrates": 35.0,
+        "fat": 15.0
+    },
+    "gnocchi": {
+        "serving_size": "100g",
+        "calories": 150,
+        "protein": 4.0,
+        "carbohydrates": 30.0,
+        "fat": 2.0
+    },
+    "greek_salad": {
+        "serving_size": "100g",
+        "calories": 80,
+        "protein": 3.0,
+        "carbohydrates": 8.0,
+        "fat": 4.0
+    },
+    "grilled_cheese_sandwich": {
+        "serving_size": "100g",
+        "calories": 300,
+        "protein": 12.0,
+        "carbohydrates": 25.0,
+        "fat": 18.0
+    },
+    "grilled_salmon": {
+        "serving_size": "100g",
+        "calories": 180,
+        "protein": 25.0,
+        "carbohydrates": 0.0,
+        "fat": 8.0
+    },
+    "guacamole": {
+        "serving_size": "100g",
+        "calories": 160,
+        "protein": 2.0,
+        "carbohydrates": 8.0,
+        "fat": 15.0
+    },
+    "gyoza": {
+        "serving_size": "100g",
+        "calories": 120,
+        "protein": 6.0,
+        "carbohydrates": 15.0,
+        "fat": 4.0
+    },
+    "hamburger": {
+        "serving_size": "100g",
+        "calories": 250,
+        "protein": 15.0,
+        "carbohydrates": 20.0,
+        "fat": 12.0
+    },
+    "hot_and_sour_soup": {
+        "serving_size": "100g",
+        "calories": 50,
+        "protein": 3.0,
+        "carbohydrates": 6.0,
+        "fat": 1.0
+    },
+    "hot_dog": {
+        "serving_size": "100g",
+        "calories": 280,
+        "protein": 12.0,
+        "carbohydrates": 20.0,
+        "fat": 16.0
+    },
+    "huevos_rancheros": {
+        "serving_size": "100g",
+        "calories": 150,
+        "protein": 8.0,
+        "carbohydrates": 12.0,
+        "fat": 8.0
+    },
+    "hummus": {
+        "serving_size": "100g",
+        "calories": 160,
+        "protein": 8.0,
+        "carbohydrates": 15.0,
+        "fat": 8.0
+    },
+    "ice_cream": {
+        "serving_size": "100g",
+        "calories": 200,
+        "protein": 3.0,
+        "carbohydrates": 25.0,
+        "fat": 10.0
+    },
+    "lasagna": {
+        "serving_size": "100g",
+        "calories": 200,
+        "protein": 12.0,
+        "carbohydrates": 20.0,
+        "fat": 8.0
+    },
+    "lobster_bisque": {
+        "serving_size": "100g",
+        "calories": 120,
+        "protein": 8.0,
+        "carbohydrates": 8.0,
+        "fat": 6.0
+    },
+    "lobster_roll_sandwich": {
+        "serving_size": "100g",
+        "calories": 250,
+        "protein": 15.0,
+        "carbohydrates": 20.0,
+        "fat": 12.0
+    },
+    "macaroni_and_cheese": {
+        "serving_size": "100g",
+        "calories": 300,
+        "protein": 12.0,
+        "carbohydrates": 35.0,
+        "fat": 12.0
+    },
+    "macarons": {
+        "serving_size": "100g",
+        "calories": 400,
+        "protein": 8.0,
+        "carbohydrates": 45.0,
+        "fat": 22.0
+    },
+    "miso_soup": {
+        "serving_size": "100g",
+        "calories": 30,
+        "protein": 2.0,
+        "carbohydrates": 4.0,
+        "fat": 1.0
+    },
+    "mussels": {
+        "serving_size": "100g",
+        "calories": 80,
+        "protein": 12.0,
+        "carbohydrates": 3.0,
+        "fat": 2.0
+    },
+    "nachos": {
+        "serving_size": "100g",
+        "calories": 350,
+        "protein": 8.0,
+        "carbohydrates": 30.0,
+        "fat": 22.0
+    },
+    "omelette": {
+        "serving_size": "100g",
+        "calories": 150,
+        "protein": 10.0,
+        "carbohydrates": 2.0,
+        "fat": 12.0
+    },
+    "onion_rings": {
+        "serving_size": "100g",
+        "calories": 400,
+        "protein": 4.0,
+        "carbohydrates": 40.0,
+        "fat": 25.0
+    },
+    "oysters": {
+        "serving_size": "100g",
+        "calories": 60,
+        "protein": 7.0,
+        "carbohydrates": 3.0,
+        "fat": 2.0
+    },
+    "pad_thai": {
+        "serving_size": "100g",
+        "calories": 200,
+        "protein": 8.0,
+        "carbohydrates": 30.0,
+        "fat": 6.0
+    },
+    "paella": {
+        "serving_size": "100g",
+        "calories": 180,
+        "protein": 12.0,
+        "carbohydrates": 20.0,
+        "fat": 6.0
+    },
+    "pancakes": {
+        "serving_size": "100g",
+        "calories": 200,
+        "protein": 6.0,
+        "carbohydrates": 30.0,
+        "fat": 6.0
+    },
+    "panna_cotta": {
+        "serving_size": "100g",
+        "calories": 200,
+        "protein": 4.0,
+        "carbohydrates": 20.0,
+        "fat": 12.0
+    },
+    "peking_duck": {
+        "serving_size": "100g",
+        "calories": 300,
+        "protein": 25.0,
+        "carbohydrates": 0.0,
+        "fat": 20.0
+    },
+    "pho": {
+        "serving_size": "100g",
+        "calories": 80,
+        "protein": 6.0,
+        "carbohydrates": 10.0,
+        "fat": 2.0
+    },
+    "pizza": {
+        "serving_size": "100g",
+        "calories": 266,
+        "protein": 11.0,
+        "carbohydrates": 33.0,
+        "fat": 10.0
+    },
+    "pork_chop": {
+        "serving_size": "100g",
+        "calories": 250,
+        "protein": 25.0,
+        "carbohydrates": 0.0,
+        "fat": 15.0
+    },
+    "poutine": {
+        "serving_size": "100g",
+        "calories": 350,
+        "protein": 8.0,
+        "carbohydrates": 35.0,
+        "fat": 20.0
+    },
+    "prime_rib": {
+        "serving_size": "100g",
+        "calories": 300,
+        "protein": 25.0,
+        "carbohydrates": 0.0,
+        "fat": 20.0
+    },
+    "pulled_pork_sandwich": {
+        "serving_size": "100g",
+        "calories": 250,
+        "protein": 15.0,
+        "carbohydrates": 20.0,
+        "fat": 12.0
+    },
+    "ramen": {
+        "serving_size": "100g",
+        "calories": 150,
+        "protein": 8.0,
+        "carbohydrates": 20.0,
+        "fat": 4.0
+    },
+    "ravioli": {
+        "serving_size": "100g",
+        "calories": 200,
+        "protein": 8.0,
+        "carbohydrates": 30.0,
+        "fat": 6.0
+    },
+    "red_velvet_cake": {
+        "serving_size": "100g",
+        "calories": 350,
+        "protein": 4.0,
+        "carbohydrates": 45.0,
+        "fat": 16.0
+    },
+    "risotto": {
+        "serving_size": "100g",
+        "calories": 180,
+        "protein": 6.0,
+        "carbohydrates": 30.0,
+        "fat": 4.0
+    },
+    "samosa": {
+        "serving_size": "100g",
+        "calories": 250,
+        "protein": 6.0,
+        "carbohydrates": 30.0,
+        "fat": 12.0
+    },
+    "sashimi": {
+        "serving_size": "100g",
+        "calories": 120,
+        "protein": 20.0,
+        "carbohydrates": 0.0,
+        "fat": 3.0
+    },
+    "scallops": {
+        "serving_size": "100g",
+        "calories": 100,
+        "protein": 15.0,
+        "carbohydrates": 2.0,
+        "fat": 3.0
+    },
+    "seaweed_salad": {
+        "serving_size": "100g",
+        "calories": 40,
+        "protein": 2.0,
+        "carbohydrates": 6.0,
+        "fat": 1.0
+    },
+    "shrimp_and_grits": {
+        "serving_size": "100g",
+        "calories": 200,
+        "protein": 12.0,
+        "carbohydrates": 20.0,
+        "fat": 8.0
+    },
+    "spaghetti_bolognese": {
+        "serving_size": "100g",
+        "calories": 180,
+        "protein": 10.0,
+        "carbohydrates": 25.0,
+        "fat": 5.0
+    },
+    "spaghetti_carbonara": {
+        "serving_size": "100g",
+        "calories": 300,
+        "protein": 12.0,
+        "carbohydrates": 30.0,
+        "fat": 15.0
+    },
+    "spring_rolls": {
+        "serving_size": "100g",
+        "calories": 120,
+        "protein": 4.0,
+        "carbohydrates": 15.0,
+        "fat": 4.0
+    },
+    "steak": {
+        "serving_size": "100g",
+        "calories": 250,
+        "protein": 25.0,
+        "carbohydrates": 0.0,
+        "fat": 15.0
+    },
+    "strawberry_shortcake": {
+        "serving_size": "100g",
+        "calories": 300,
+        "protein": 4.0,
+        "carbohydrates": 45.0,
+        "fat": 12.0
+    },
+    "sushi": {
+        "serving_size": "100g",
+        "calories": 150,
+        "protein": 8.0,
+        "carbohydrates": 25.0,
+        "fat": 2.0
+    },
+    "tacos": {
+        "serving_size": "100g",
+        "calories": 200,
+        "protein": 8.0,
+        "carbohydrates": 20.0,
+        "fat": 10.0
+    },
+    "takoyaki": {
+        "serving_size": "100g",
+        "calories": 150,
+        "protein": 6.0,
+        "carbohydrates": 20.0,
+        "fat": 5.0
+    },
+    "tiramisu": {
+        "serving_size": "100g",
+        "calories": 280,
+        "protein": 6.0,
+        "carbohydrates": 30.0,
+        "fat": 15.0
+    },
+    "tuna_tartare": {
+        "serving_size": "100g",
+        "calories": 120,
+        "protein": 20.0,
+        "carbohydrates": 2.0,
+        "fat": 3.0
+    },
+    "waffles": {
+        "serving_size": "100g",
+        "calories": 250,
+        "protein": 6.0,
+        "carbohydrates": 35.0,
+        "fat": 10.0
+    }
+}
