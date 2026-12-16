@@ -1,3 +1,4 @@
+
 import json
 import os
 import re
@@ -10,17 +11,16 @@ import mysql.connector
 import numpy as np
 import tensorflow as tf
 from dotenv import load_dotenv
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from PIL import Image
 from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 
 from . import cbam_layer
-
+from .auth import get_current_user, router as auth_router
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-
 load_dotenv(BASE_DIR / ".env")
 
 MODEL_PATH = BASE_DIR / "models" / "proposed" / "ae_mobilenetv2.keras"
@@ -31,47 +31,10 @@ NUTRITION_PATHS = [
     BASE_DIR / "nutrition_data.json",
 ]
 
-SIM_DATE_PATH = BASE_DIR / "simulated_date_offset.json"
-
 IMAGE_SIZE = (224, 224)
 
 model = None
 class_names = []
-
-
-def read_offset() -> int:
-    try:
-        with open(SIM_DATE_PATH, "r", encoding="utf-8") as file:
-            return int(json.load(file).get("offset_days", 0))
-    except (OSError, ValueError, TypeError, AttributeError):
-        return 0
-
-
-def write_offset(offset: int) -> None:
-    try:
-        with open(SIM_DATE_PATH, "w", encoding="utf-8") as file:
-            json.dump({"offset_days": offset}, file)
-    except OSError as exc:
-        raise HTTPException(
-            status_code=500,
-            detail=f"Could not save simulated date: {exc}",
-        ) from exc
-
-
-def get_app_date() -> date:
-    return date.today() + timedelta(days=read_offset())
-
-
-def app_date_payload() -> dict:
-    offset = read_offset()
-    real_today = date.today()
-
-    return {
-        "date": str(real_today + timedelta(days=offset)),
-        "real_date": str(real_today),
-        "offset_days": offset,
-        "is_simulated": offset != 0,
-    }
 
 
 def get_db_connection():
@@ -87,43 +50,125 @@ def get_db_connection():
     except mysql.connector.Error as exc:
         raise HTTPException(
             status_code=503,
-            detail=f"MySQL connection failed: {exc}",
+            detail="Database connection unavailable.",
         ) from exc
 
 
-def get_latest_profile_id(cursor):
-    """Use the latest saved profile because this app has no login session yet."""
-    cursor.execute("SELECT id FROM profiles ORDER BY id DESC LIMIT 1")
+def get_user_profile_id(cursor, user_id: int) -> int:
+    cursor.execute(
+        """
+        SELECT id
+        FROM profiles
+        WHERE user_id = %s
+        ORDER BY id DESC
+        LIMIT 1
+        """,
+        (user_id,),
+    )
     row = cursor.fetchone()
 
-    if not row:
+    if row is None:
         raise HTTPException(
-            status_code=400,
-            detail="No profile found. Create and save your profile first.",
+            status_code=404,
+            detail="Fitness profile not found.",
         )
 
-    return row["id"] if isinstance(row, dict) else row[0]
+    return int(row["id"] if isinstance(row, dict) else row[0])
+
+
+def get_user_date_offset(user_id: int) -> int:
+    connection = get_db_connection()
+    cursor = connection.cursor()
+
+    try:
+        cursor.execute(
+            "SELECT date_offset_days FROM users WHERE id = %s",
+            (user_id,),
+        )
+        row = cursor.fetchone()
+        if row is None:
+            raise HTTPException(
+                status_code=401,
+                detail="User not found.",
+            )
+        return int(row[0] or 0)
+    finally:
+        cursor.close()
+        connection.close()
+
+
+def get_app_date(user_id: int) -> date:
+    return date.today() + timedelta(
+        days=get_user_date_offset(user_id)
+    )
+
+
+def app_date_payload(user_id: int) -> dict:
+    offset = get_user_date_offset(user_id)
+    real_today = date.today()
+
+    return {
+        "date": str(real_today + timedelta(days=offset)),
+        "real_date": str(real_today),
+        "offset_days": offset,
+        "is_simulated": offset != 0,
+    }
+
+
+def set_user_date_offset(user_id: int, reset: bool = False):
+    connection = get_db_connection()
+    cursor = connection.cursor()
+
+    try:
+        if reset:
+            cursor.execute(
+                """
+                UPDATE users
+                SET date_offset_days = 0
+                WHERE id = %s
+                """,
+                (user_id,),
+            )
+        else:
+            cursor.execute(
+                """
+                UPDATE users
+                SET date_offset_days = LEAST(
+                    date_offset_days + 1, 365
+                )
+                WHERE id = %s
+                """,
+                (user_id,),
+            )
+
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        cursor.close()
+        connection.close()
 
 
 def load_nutrition_data():
-    nutrition_path = next(
-        (path for path in NUTRITION_PATHS if path.is_file()),
+    path = next(
+        (p for p in NUTRITION_PATHS if p.is_file()),
         None,
     )
 
-    if nutrition_path is None:
+    if path is None:
         raise HTTPException(
             status_code=500,
             detail="Nutrition database file was not found.",
         )
 
     try:
-        with open(nutrition_path, "r", encoding="utf-8") as file:
+        with open(path, "r", encoding="utf-8") as file:
             return json.load(file)
     except (OSError, json.JSONDecodeError) as exc:
         raise HTTPException(
             status_code=500,
-            detail=f"Could not load nutrition database: {exc}",
+            detail="Could not load nutrition database.",
         ) from exc
 
 
@@ -172,17 +217,15 @@ async def lifespan(app: FastAPI):
     try:
         connection = get_db_connection()
         cursor = connection.cursor()
-
         cursor.execute("SHOW TABLES LIKE 'meal_logs'")
 
         if cursor.fetchone() is None:
-            print("WARNING: Existing meal_logs table was not found.")
+            print("WARNING: meal_logs table was not found.")
         else:
-            print("Existing MySQL meal_logs table is ready.")
+            print("MySQL meal_logs table is ready.")
 
         cursor.close()
         connection.close()
-
     except Exception as exc:
         print(f"MySQL startup check failed: {exc}")
 
@@ -191,16 +234,29 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="AI Fitness & Nutrition API",
-    version="1.4.0",
+    version="2.0.0",
     lifespan=lifespan,
+)
+
+app.include_router(auth_router)
+
+allowed_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
+    
+]
+
+allowed_origins.extend(
+    origin.strip().rstrip("/")
+    for origin in os.getenv("FRONTEND_ORIGINS", "").split(",")
+    if origin.strip()
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -226,20 +282,26 @@ def health_check():
 
 
 @app.get("/app-date")
-def current_app_date():
-    return app_date_payload()
+def current_app_date(
+    user: dict = Depends(get_current_user),
+):
+    return app_date_payload(user["id"])
 
 
 @app.post("/app-date/next")
-def move_to_next_day():
-    write_offset(read_offset() + 1)
-    return app_date_payload()
+def move_to_next_day(
+    user: dict = Depends(get_current_user),
+):
+    set_user_date_offset(user["id"])
+    return app_date_payload(user["id"])
 
 
 @app.post("/app-date/reset")
-def reset_app_date():
-    write_offset(0)
-    return app_date_payload()
+def reset_app_date(
+    user: dict = Depends(get_current_user),
+):
+    set_user_date_offset(user["id"], reset=True)
+    return app_date_payload(user["id"])
 
 
 @app.get("/nutrition/{food_name}")
@@ -256,7 +318,6 @@ def get_food_nutrition(food_name: str):
 
     serving_text = str(nutrition.get("serving_size", "100 g"))
     match = re.search(r"([0-9]+(?:\.[0-9]+)?)", serving_text)
-
     reference_grams = float(match.group(1)) if match else 100.0
 
     if reference_grams <= 0:
@@ -300,6 +361,12 @@ async def predict_food(file: UploadFile = File(...)):
                 detail="The uploaded image is empty.",
             )
 
+        if len(image_bytes) > 10 * 1024 * 1024:
+            raise HTTPException(
+                status_code=413,
+                detail="Image must be smaller than 10 MB.",
+            )
+
         with Image.open(BytesIO(image_bytes)) as source_image:
             image = source_image.convert("RGB").resize(IMAGE_SIZE)
             image_array = np.asarray(image, dtype=np.float32)
@@ -332,22 +399,24 @@ async def predict_food(file: UploadFile = File(...)):
     except Exception as exc:
         raise HTTPException(
             status_code=400,
-            detail=f"Could not process image: {exc}",
+            detail="Could not process image.",
         ) from exc
     finally:
         await file.close()
 
 
 @app.post("/meals")
-def save_meal(meal: MealEntry):
+def save_meal(
+    meal: MealEntry,
+    user: dict = Depends(get_current_user),
+):
     connection = get_db_connection()
     cursor = None
 
     try:
         cursor = connection.cursor(dictionary=True)
-        profile_id = get_latest_profile_id(cursor)
-
-        app_date = get_app_date()
+        profile_id = get_user_profile_id(cursor, user["id"])
+        app_date = get_app_date(user["id"])
 
         cursor.execute(
             """
@@ -396,7 +465,7 @@ def save_meal(meal: MealEntry):
         connection.rollback()
         raise HTTPException(
             status_code=500,
-            detail=f"Could not save meal: {exc}",
+            detail="Could not save meal.",
         ) from exc
     finally:
         if cursor:
@@ -405,14 +474,16 @@ def save_meal(meal: MealEntry):
 
 
 @app.get("/meals/today")
-def get_today_meals():
+def get_today_meals(
+    user: dict = Depends(get_current_user),
+):
     connection = get_db_connection()
     cursor = None
 
     try:
         cursor = connection.cursor(dictionary=True)
-        profile_id = get_latest_profile_id(cursor)
-        app_date = get_app_date()
+        profile_id = get_user_profile_id(cursor, user["id"])
+        app_date = get_app_date(user["id"])
 
         cursor.execute(
             """
@@ -485,7 +556,7 @@ def get_today_meals():
     except mysql.connector.Error as exc:
         raise HTTPException(
             status_code=500,
-            detail=f"Could not retrieve today's meals: {exc}",
+            detail="Could not retrieve today's meals.",
         ) from exc
     finally:
         if cursor:
@@ -494,7 +565,10 @@ def get_today_meals():
 
 
 @app.get("/meals/history")
-def get_meal_history(days: int = 7):
+def get_meal_history(
+    days: int = 7,
+    user: dict = Depends(get_current_user),
+):
     if days not in (7, 14, 30):
         raise HTTPException(
             status_code=400,
@@ -506,9 +580,9 @@ def get_meal_history(days: int = 7):
 
     try:
         cursor = connection.cursor(dictionary=True)
-        profile_id = get_latest_profile_id(cursor)
+        profile_id = get_user_profile_id(cursor, user["id"])
 
-        end_date = get_app_date()
+        end_date = get_app_date(user["id"])
         start_date = end_date - timedelta(days=days - 1)
 
         cursor.execute(
@@ -562,12 +636,7 @@ def get_meal_history(days: int = 7):
     except mysql.connector.Error as exc:
         raise HTTPException(
             status_code=500,
-            detail=f"Could not retrieve meal history: {exc}",
-        ) from exc
-    except Exception as exc:
-        raise HTTPException(
-            status_code=500,
-            detail=f"Unexpected error loading meal history: {exc}",
+            detail="Could not retrieve meal history.",
         ) from exc
     finally:
         if cursor:

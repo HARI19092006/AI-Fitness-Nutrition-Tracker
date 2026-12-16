@@ -7,3 +7,6 @@ mysql-connector-python==26.7.0
 python-dotenv==1.2.4
 python-multipart==0.0.32
 pydantic==2.14.0
+pwdlib[argon2]==0.4.2
+PyJWT==2.15.1
+email-validator==2.4.0

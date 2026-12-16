@@ -1,7 +1,13 @@
+
 import { useEffect, useState } from 'react'
 import './App.css'
+import './Auth.css'
 
-const API_URL = 'http://127.0.0.1:8001'
+const API_URL = (
+  import.meta.env.VITE_API_URL || 'http://127.0.0.1:8001'
+).replace(/\/$/, '')
+
+const AUTH_KEY = 'fitnourish-token'
 
 const menuItems = [
   { icon: '▦', label: 'Dashboard' },
@@ -100,18 +106,139 @@ function buildHistoryRows(historyRecords, days, endDateKey) {
 function App() {
   const [activeMenu, setActiveMenu] = useState('Dashboard')
 
-  const [profile, setProfile] = useState(() => {
-    try {
-      return {
-        ...emptyProfile,
-        ...JSON.parse(
-          localStorage.getItem('fitnourish-profile') || '{}'
-        ),
-      }
-    } catch {
-      return emptyProfile
-    }
+  const [profile, setProfile] = useState({ ...emptyProfile })
+
+  const [token, setToken] = useState(
+    () => sessionStorage.getItem(AUTH_KEY) || ''
+  )
+
+  const [user, setUser] = useState(null)
+  const [authChecking, setAuthChecking] = useState(true)
+  const [authMode, setAuthMode] = useState('login')
+  const [authBusy, setAuthBusy] = useState(false)
+  const [authError, setAuthError] = useState('')
+
+  const [authForm, setAuthForm] = useState({
+    name: '',
+    email: '',
+    password: '',
   })
+
+  async function apiFetch(url, options = {}) {
+    const headers = new Headers(options.headers || {})
+
+    if (token) {
+      headers.set('Authorization', `Bearer ${token}`)
+    }
+
+    return fetch(url, { ...options, headers })
+  }
+
+  function logout() {
+    sessionStorage.removeItem(AUTH_KEY)
+    setToken('')
+    setUser(null)
+    setProfile({ ...emptyProfile })
+    setDaily({ ...emptyDaily })
+    setMeals([])
+    setHistory([])
+    setAppDate('')
+    setResult(null)
+    setNutrition(null)
+    setSelectedFile(null)
+    setPreview('')
+    setActiveMenu('Dashboard')
+  }
+
+  async function submitAuth(event) {
+    event.preventDefault()
+    setAuthError('')
+    setAuthBusy(true)
+
+    try {
+      const registering = authMode === 'register'
+
+      const payload = registering
+        ? authForm
+        : {
+            email: authForm.email,
+            password: authForm.password,
+          }
+
+      const response = await fetch(
+        `${API_URL}/auth/${registering ? 'register' : 'login'}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(
+          typeof data.detail === 'string'
+            ? data.detail
+            : 'Authentication failed.'
+        )
+      }
+
+      if (registering) {
+        setAuthMode('login')
+        setAuthForm(previous => ({
+          ...previous,
+          password: '',
+        }))
+        setAuthError('Account created. Please log in.')
+      } else {
+        sessionStorage.setItem(AUTH_KEY, data.access_token)
+        setToken(data.access_token)
+        setUser(data.user)
+        setProfile({ ...emptyProfile })
+      }
+    } catch (err) {
+      setAuthError(err.message || 'Connection failed.')
+    } finally {
+      setAuthBusy(false)
+    }
+  }
+
+  useEffect(() => {
+    let active = true
+
+    if (!token) {
+      setAuthChecking(false)
+      return
+    }
+
+    setAuthChecking(true)
+
+    fetch(`${API_URL}/auth/me`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
+      .then(async response => {
+        if (!response.ok) {
+          throw new Error('Session expired')
+        }
+        return response.json()
+      })
+      .then(data => {
+        if (active) setUser(data)
+      })
+      .catch(() => {
+        if (active) logout()
+      })
+      .finally(() => {
+        if (active) setAuthChecking(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [token])
 
   const [profileMessage, setProfileMessage] = useState('')
   const [selectedFile, setSelectedFile] = useState(null)
@@ -141,22 +268,38 @@ function App() {
   const [refreshing, setRefreshing] = useState(false)
   const [historyError, setHistoryError] = useState('')
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(
-        'fitnourish-profile',
-        JSON.stringify(profile)
-      )
-    } catch (err) {
-      console.error('Could not save profile locally:', err)
-    }
-  }, [profile])
+
 
   // Load backend status, app date, today's meals and history on startup.
   useEffect(() => {
+    if (!user || !token) return
+
     async function initialLoad() {
       try {
-        const response = await fetch(`${API_URL}/health`)
+        const response = await apiFetch(
+          `${API_URL}/auth/profile`
+        )
+
+        if (response.ok) {
+          const saved = await response.json()
+
+          setProfile({
+            ...emptyProfile,
+            ...Object.fromEntries(
+              Object.entries(saved).map(([key, value]) => [
+                key,
+                value ?? '',
+              ])
+            ),
+            goal: saved.goal || 'Weight Loss',
+          })
+        }
+      } catch (err) {
+        console.error('Profile loading failed:', err)
+      }
+
+      try {
+        const response = await apiFetch(`${API_URL}/health`)
         const data = await response.json()
         setApiStatus(
           data.model_loaded ? 'AI model online' : 'Model not loaded'
@@ -166,7 +309,7 @@ function App() {
       }
 
       try {
-        const response = await fetch(`${API_URL}/app-date`)
+        const response = await apiFetch(`${API_URL}/app-date`)
         const data = await response.json()
 
         if (response.ok) {
@@ -183,10 +326,12 @@ function App() {
 
     initialLoad()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [user?.id, token])
 
   // Automatically refresh daily data when a new REAL day starts.
   useEffect(() => {
+    if (!user || !token) return
+
     let timerId
     let lastDate = new Date().toDateString()
 
@@ -242,7 +387,7 @@ function App() {
       )
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [historyDays])
+  }, [historyDays, user?.id, token])
 
   useEffect(() => {
     return () => {
@@ -254,7 +399,7 @@ function App() {
 
   async function loadDailyMeals({ throwOnError = false } = {}) {
     try {
-      const response = await fetch(`${API_URL}/meals/today`)
+      const response = await apiFetch(`${API_URL}/meals/today`)
       const data = await response.json()
 
       if (!response.ok) {
@@ -299,9 +444,62 @@ function App() {
     }))
   }
 
-  function saveProfile(event) {
+  async function saveProfile(event) {
     event.preventDefault()
-    setProfileMessage('Profile saved on this device.')
+    setProfileMessage('Saving profile...')
+
+    try {
+      const height = Number(profile.height)
+      const weight = Number(profile.weight)
+
+      const bmi =
+        height > 0 && weight > 0
+          ? weight / (height / 100) ** 2
+          : null
+
+      const response = await apiFetch(
+        `${API_URL}/auth/profile`,
+        {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            name: profile.name,
+            age: profile.age === ''
+              ? null
+              : Number(profile.age),
+            height: profile.height === ''
+              ? null
+              : height,
+            weight: profile.weight === ''
+              ? null
+              : weight,
+            goal: profile.goal,
+            bmi,
+          }),
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(
+          data.detail || 'Profile saving failed.'
+        )
+      }
+
+      setProfileMessage('Profile saved to MySQL!')
+      setUser(previous =>
+        previous
+          ? { ...previous, name: profile.name }
+          : previous
+      )
+    } catch (err) {
+      setProfileMessage(
+        err.message || 'Profile saving failed.'
+      )
+    }
   }
 
   function handleImageChange(event) {
@@ -344,7 +542,7 @@ function App() {
       const formData = new FormData()
       formData.append('file', selectedFile)
 
-      const response = await fetch(`${API_URL}/predict`, {
+      const response = await apiFetch(`${API_URL}/predict`, {
         method: 'POST',
         body: formData,
       })
@@ -426,7 +624,7 @@ function App() {
     setSuccess('')
 
     try {
-      const response = await fetch(`${API_URL}/meals`, {
+      const response = await apiFetch(`${API_URL}/meals`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -518,7 +716,7 @@ function App() {
     setRefreshMessage('')
 
     try {
-      const nextResponse = await fetch(`${API_URL}/app-date/next`, {
+      const nextResponse = await apiFetch(`${API_URL}/app-date/next`, {
         method: 'POST',
       })
       const nextData = await nextResponse.json()
@@ -533,8 +731,8 @@ function App() {
       setIsSimulated(Boolean(nextData.is_simulated))
 
       const [todayResponse, historyResponse] = await Promise.all([
-        fetch(`${API_URL}/meals/today`),
-        fetch(`${API_URL}/meals/history?days=${historyDays}`),
+        apiFetch(`${API_URL}/meals/today`),
+        apiFetch(`${API_URL}/meals/history?days=${historyDays}`),
       ])
 
       const todayData = await todayResponse.json()
@@ -584,7 +782,7 @@ function App() {
     setRefreshMessage('')
 
     try {
-      const response = await fetch(`${API_URL}/app-date/reset`, {
+      const response = await apiFetch(`${API_URL}/app-date/reset`, {
         method: 'POST',
       })
       const data = await response.json()
@@ -1081,7 +1279,7 @@ function App() {
         )}
 
         <p className="helper-text">
-          Profile details are saved in this browser, not in MySQL.
+          Profile details are saved to your personal MySQL account.
         </p>
       </section>
     )
@@ -1380,6 +1578,255 @@ function App() {
     }
   }
 
+  if (authChecking) {
+    return (
+      <div style={{ padding: 48, textAlign: 'center' }}>
+        Checking your session...
+      </div>
+    )
+  }
+
+  
+  if (!user) {
+    return (
+      <div className="auth-page">
+        <div className="auth-container">
+
+          <div className="auth-brand-panel">
+            <div className="auth-brand-logo">
+              <span className="auth-logo-icon">✦</span>
+              <span>FitNourish<span className="auth-logo-ai"> AI</span></span>
+            </div>
+
+            <div className="auth-brand-content">
+              <div className="auth-tag">
+                ✧ YOUR PERSONAL WELLNESS COMPANION
+              </div>
+
+              <h1>
+                Your health.
+                <br />
+                Your journey.
+                <br />
+                <span>Better every day.</span>
+              </h1>
+
+              <p>
+                Discover smarter nutrition, AI-powered
+                food recognition, and personalized
+                fitness tracking — all in one place.
+              </p>
+
+              <div className="auth-feature-list">
+                <div>
+                  <span>✦</span>
+                  AI-Powered Food Recognition
+                </div>
+                <div>
+                  <span>◎</span>
+                  Smart Nutrition Tracking
+                </div>
+                <div>
+                  <span>↗</span>
+                  Personalized Fitness Insights
+                </div>
+              </div>
+            </div>
+
+            <div className="auth-brand-footer">
+              <span>✦ BUILT FOR A HEALTHIER YOU</span>
+              <span>FITNOURISH AI</span>
+            </div>
+
+            <div className="auth-orb auth-orb-one" />
+            <div className="auth-orb auth-orb-two" />
+            <div className="auth-orb auth-orb-three" />
+          </div>
+
+          <div className="auth-form-panel">
+            <div className="auth-form-container">
+
+              <div className="auth-mobile-logo">
+                ✦ FitNourish AI
+              </div>
+
+              <div className="auth-welcome-icon">
+                ✦
+              </div>
+
+              <div className="auth-form-heading">
+                <span className="auth-eyebrow">
+                  YOUR WELLNESS STARTS HERE
+                </span>
+
+                <h2>
+                  {authMode === 'login'
+                    ? 'Welcome back!'
+                    : 'Create your account'}
+                </h2>
+
+                <p>
+                  {authMode === 'login'
+                    ? 'Great to see you again. Log in to continue your wellness journey.'
+                    : 'Join FitNourish AI and start building healthier habits today.'}
+                </p>
+              </div>
+
+              <form
+                className="auth-form"
+                onSubmit={submitAuth}
+              >
+                {authMode === 'register' && (
+                  <div className="auth-field">
+                    <label htmlFor="auth-name">
+                      Full Name
+                    </label>
+
+                    <div className="auth-input-wrapper">
+                      <span className="auth-input-icon">♙</span>
+
+                      <input
+                        id="auth-name"
+                        type="text"
+                        placeholder="Enter your full name"
+                        value={authForm.name}
+                        required
+                        minLength={2}
+                        autoComplete="name"
+                        onChange={(event) =>
+                          setAuthForm({
+                            ...authForm,
+                            name: event.target.value,
+                          })
+                        }
+                      />
+                    </div>
+                  </div>
+                )}
+
+                <div className="auth-field">
+                  <label htmlFor="auth-email">
+                    Email Address
+                  </label>
+
+                  <div className="auth-input-wrapper">
+                    <span className="auth-input-icon">✉</span>
+
+                    <input
+                      id="auth-email"
+                      type="email"
+                      placeholder="Enter your email"
+                      value={authForm.email}
+                      required
+                      autoComplete="email"
+                      onChange={(event) =>
+                        setAuthForm({
+                          ...authForm,
+                          email: event.target.value,
+                        })
+                      }
+                    />
+                  </div>
+                </div>
+
+                <div className="auth-field">
+                  <label htmlFor="auth-password">
+                    Password
+                  </label>
+
+                  <div className="auth-input-wrapper">
+                    <span className="auth-input-icon">♧</span>
+
+                    <input
+                      id="auth-password"
+                      type="password"
+                      placeholder={
+                        authMode === 'login'
+                          ? 'Enter your password'
+                          : 'Create a strong password'
+                      }
+                      value={authForm.password}
+                      required
+                      minLength={8}
+                      autoComplete={
+                        authMode === 'register'
+                          ? 'new-password'
+                          : 'current-password'
+                      }
+                      onChange={(event) =>
+                        setAuthForm({
+                          ...authForm,
+                          password: event.target.value,
+                        })
+                      }
+                    />
+                  </div>
+                </div>
+
+                {authError && (
+                  <div className="auth-message" role="status">
+                    {authError}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  className="auth-submit-button"
+                  disabled={authBusy}
+                >
+                  <span>
+                    {authBusy
+                      ? 'Please wait...'
+                      : authMode === 'login'
+                        ? 'Sign In'
+                        : 'Create Account'}
+                  </span>
+
+                  <span className="auth-button-arrow">
+                    →
+                  </span>
+                </button>
+              </form>
+
+              <div className="auth-switch">
+                {authMode === 'login'
+                  ? "Don't have an account?"
+                  : 'Already have an account?'}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthError('')
+                    setAuthForm((previous) => ({
+                      ...previous,
+                      password: '',
+                    }))
+                    setAuthMode(
+                      authMode === 'login'
+                        ? 'register'
+                        : 'login'
+                    )
+                  }}
+                >
+                  {authMode === 'login'
+                    ? 'Create an account'
+                    : 'Sign in'}
+                </button>
+              </div>
+
+              <div className="auth-bottom-line">
+                <span>✦</span>
+                Powered by AI. Designed for you.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    )
+  }
+
+
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -1416,6 +1863,14 @@ function App() {
         </nav>
 
         <div className="sidebar-bottom">
+          <button
+            type="button"
+            className="nav-item"
+            onClick={logout}
+            style={{ width: '100%', marginBottom: 12 }}
+          >
+            Logout
+          </button>
           <div className="ai-status">
             <span />
             {apiStatus}
