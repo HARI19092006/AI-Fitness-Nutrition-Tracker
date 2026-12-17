@@ -1,57 +1,116 @@
 # FitNourish AI
-### AI-Powered Personalized Fitness, Nutrition and Health Recommendation System Using Machine Learning & Deep Learning
 
-**An end-to-end Deep Learning research project for food image classification, nutritional analysis, and personalized fitness tracking.**
+### AI-Powered Food Recognition and Nutrition Tracking Using MobileNetV2 and CBAM
 
-[**Live Application**](https://ai-fitness-nutrition-tracker.vercel.app) | [**Backend API**](https://ai-fitness-nutrition-tracker-production.up.railway.app/docs) | [**GitHub Repository**](https://github.com/HARI19092006/AI-Fitness-Nutrition-Tracker)
+**A Machine Learning and Deep Learning research project focused on food image classification, nutrition estimation, and meal tracking.**
+
+[Live Application](https://ai-fitness-nutrition-tracker.vercel.app) | [API Documentation](https://ai-fitness-nutrition-tracker-production.up.railway.app/docs) | [GitHub Repository](https://github.com/HARI19092006/AI-Fitness-Nutrition-Tracker)
+
+**Research Paper:** Accepted for Publication in IJIRT | **Manuscript ID:** 209928
 
 ---
 
 ## 1. Project Overview
 
-FitNourish AI is a Machine Learning and Deep Learning-based system developed to support personalized fitness, food recognition, and nutritional monitoring.
+FitNourish AI is an academic Machine Learning and Deep Learning project developed to explore the use of computer vision in food recognition and nutritional monitoring.
 
-The primary research contribution focuses on **food image classification using an enhanced MobileNetV2 architecture integrated with the Convolutional Block Attention Module (CBAM)**.
+The main research focus is a food image classification approach based on **MobileNetV2 integrated with the Convolutional Block Attention Module (CBAM)**.
 
-The proposed model is trained on the Food-101 dataset to recognize food images across 101 categories. The predicted food class is mapped to nutritional information, including calories, proteins, carbohydrates, and fats.
+The system uses the Food-101 dataset, containing 101 food categories, to train and evaluate the classification model. Predicted food categories are associated with a local nutritional database to estimate calories, protein, carbohydrates, and fat.
 
-To demonstrate its real-world applicability, the trained model is integrated into a full-stack web application that supports user authentication, personalized profiles, food image analysis, meal logging, and fitness progress tracking.
+To demonstrate its practical application, the trained model is integrated into a web-based system developed using React, FastAPI, TensorFlow/Keras, and MySQL.
 
-**Primary Domain:** Machine Learning, Deep Learning, Computer Vision
+The application provides food image recognition, portion-based nutritional estimation, meal logging, and daily nutrition tracking.
 
-**Application Domain:** Artificial Intelligence in Healthcare, Fitness and Nutrition
+**Primary Research Domain:** Machine Learning, Deep Learning, Computer Vision
 
----
+**Application Domain:** Food Recognition, Nutrition Estimation, Digital Wellness
 
-## 2. Research Objectives
-
-The major objectives of this research are:
-
-- Develop a Deep Learning model for food image classification.
-- Enhance feature representation using an attention mechanism.
-- Apply transfer learning with MobileNetV2.
-- Classify food images into 101 categories.
-- Associate predicted food classes with nutritional information.
-- Estimate personalized calorie requirements using BMI, BMR, and TDEE.
-- Integrate the trained model into a practical web-based nutrition tracking system.
-- Evaluate classification performance using standard Machine Learning metrics.
+**Project Type:** Academic Research and Full-Stack ML Deployment
 
 ---
 
-## 3. Proposed Deep Learning Model
+## 2. Research Publication
 
-### AE-MobileNetV2 + CBAM
+This project is associated with an academic research paper examining food image classification and its integration into a nutrition tracking application.
 
-The proposed architecture combines **MobileNetV2** with the **Convolutional Block Attention Module (CBAM)**.
+### Research Paper Details
 
-MobileNetV2 is a lightweight convolutional neural network suitable for efficient image feature extraction.
+**Title:** An AI-Powered Food Recognition and Nutrition Tracking System Using MobileNetV2 and CBAM
 
-CBAM enhances the feature representation using two attention mechanisms:
+**Journal:** International Journal of Innovative Research in Technology (IJIRT)
 
-1. **Channel Attention:** Identifies important feature channels.
-2. **Spatial Attention:** Highlights important spatial regions in feature maps.
+**Manuscript ID:** 209928
 
-These mechanisms help the network focus on relevant visual information during food image classification.
+**Publication Status:** Accepted for Publication
+
+**Journal Website:** [https://ijirt.org/](https://ijirt.org/)
+
+### Research Authors
+
+- Deepakram P
+- Harish Kumar V
+- Srinanthan S
+
+**Research Guide and Co-author:**
+
+Dr. A. Ranjith Kumar
+Associate Professor
+Department of Computer Science and Engineering
+SRM Institute of Science and Technology, Ramapuram, Chennai
+
+### About the Research
+
+The research investigates an end-to-end workflow combining food image classification, portion-based nutritional estimation, and daily meal aggregation.
+
+The study describes:
+
+- MobileNetV2-based feature extraction.
+- Integration of CBAM attention mechanisms.
+- Food-101 multiclass image classification.
+- Transfer learning and image preprocessing.
+- Classification evaluation using accuracy, precision, recall, and F1-score.
+- Nutrient estimation using a local nutrition mapping.
+- Integration of the trained model with a web application.
+
+The paper also discusses experimental limitations, including differences between recorded training and evaluation runs and the need for consistent model checkpoints and preprocessing configurations.
+
+**Publication Note:** The manuscript has been accepted for publishing. The official article link, volume, issue, and other publication details will be added after publication is confirmed.
+
+---
+
+## 3. Research Objectives
+
+The objectives of this research are:
+
+1. Develop a Deep Learning approach for multiclass food image recognition.
+2. Use transfer learning with the MobileNetV2 architecture.
+3. Integrate CBAM attention for feature refinement.
+4. Classify food images across 101 Food-101 categories.
+5. Evaluate classification performance using standard metrics.
+6. Associate predicted food labels with nutritional information.
+7. Estimate nutrient values based on a user-entered portion.
+8. Demonstrate model inference through a web-based application.
+9. Maintain meal records and aggregate daily nutritional intake.
+
+---
+
+## 4. Proposed Deep Learning Model
+
+### MobileNetV2 + CBAM
+
+The proposed approach combines MobileNetV2 with the Convolutional Block Attention Module.
+
+**MobileNetV2** is a lightweight convolutional neural network architecture that uses inverted residual blocks and linear bottlenecks for efficient feature extraction.
+
+**CBAM** refines feature maps through two sequential attention mechanisms:
+
+- **Channel Attention:** Emphasizes informative feature channels.
+- **Spatial Attention:** Highlights relevant spatial regions within feature maps.
+
+This architecture is used for food image classification.
+
+Some project artifacts refer to the model as **AE-MobileNetV2 + CBAM**. The research paper uses **MobileNetV2-CBAM** as a general description of the approach. The available experiments do not establish that all saved checkpoints and runs use identical configurations.
 
 ### Model Processing Pipeline
 
@@ -59,20 +118,27 @@ These mechanisms help the network focus on relevant visual information during fo
 Input Food Image
         |
         v
-Image Preprocessing
-(224 x 224 pixels)
+Image Validation
+        |
+        v
+RGB Conversion and Resizing
+(224 x 224)
+        |
+        v
+Model-Compatible Preprocessing
         |
         v
 MobileNetV2 Feature Extraction
         |
         v
-CBAM Attention Mechanism
+CBAM Attention
+(Channel + Spatial)
         |
         v
-Feature Classification
+101-Class Classification
         |
         v
-Softmax Output
+Softmax Prediction
         |
         v
 Predicted Food Category
@@ -81,177 +147,248 @@ Predicted Food Category
 Nutrition Data Lookup
         |
         v
-Calories, Protein, Carbs, Fat
+Portion-Based Nutrient Estimate
 ```
 
 ### Model Configuration
 
-| Parameter | Configuration |
-|---|---|
-| Base Architecture | MobileNetV2 |
-| Proposed Architecture | AE-MobileNetV2 + CBAM |
-| Learning Method | Transfer Learning |
-| Deep Learning Framework | TensorFlow / Keras |
-| Dataset | Food-101 |
-| Number of Classes | 101 |
-| Input Image Size | 224 × 224 |
-| Classification Output | Softmax |
-| Task | Multiclass Food Image Classification |
+| Parameter           | Configuration            |
+| ------------------- | ------------------------ |
+| Base Architecture   | MobileNetV2              |
+| Attention Mechanism | CBAM                     |
+| Project Model Label | AE-MobileNetV2 + CBAM    |
+| Learning Approach   | Transfer Learning        |
+| Framework           | TensorFlow / Keras       |
+| Dataset             | Food-101                 |
+| Classes             | 101                      |
+| Image Resolution    | 224 × 224                |
+| Classification Type | Multiclass               |
+| Output              | Food category prediction |
+
+The paper does not report a controlled MobileNetV2-only ablation experiment. Therefore, the recorded results should not be interpreted as proof of an independent accuracy improvement caused by CBAM.
 
 ---
 
-## 4. Dataset
+## 5. Dataset and Preprocessing
 
 ### Food-101 Dataset
 
-The research uses the Food-101 dataset, a widely used benchmark for food image classification.
+Food-101 is a public image classification dataset containing 101 food categories.
 
-**Dataset Characteristics**
+**Dataset Details**
 
-- Total food categories: 101
-- Total images: 101,000
-- Images per category: 1,000
-- Application: Multiclass food image recognition
+| Parameter                  |     Value |
+| -------------------------- | --------: |
+| Total Images               |   101,000 |
+| Food Categories            |       101 |
+| Images per Category        |     1,000 |
+| Recorded Training Images   |    80,800 |
+| Recorded Validation Images |    20,200 |
+| Training Split             |       80% |
+| Validation Split           |       20% |
+| Input Resolution           | 224 × 224 |
 
-The dataset is used for model training and performance evaluation.
+**Dataset Source:** [https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/](https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/)
 
-**Dataset Source:** [Food-101 Dataset](https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/)
+The project's recorded 80:20 split differs from the original Food-101 benchmark partition. Therefore, the reported validation performance should not be directly compared with published Food-101 benchmark test results.
 
-The trained model predicts food categories from uploaded images.
+### Image Preprocessing
 
-A separate nutrition database provides estimated nutritional values associated with the predicted category.
+The documented image processing workflow includes:
 
-**Note:** Nutritional values are estimates and do not directly measure the actual nutritional composition of an uploaded meal.
+- Input image validation.
+- RGB image conversion.
+- Resizing images to 224 × 224 pixels.
+- Model-compatible preprocessing.
+- Training-time image augmentation.
+- Class label mapping.
+- Neural network inference.
+
+For reproducible results, training and inference must use compatible preprocessing, checkpoint selection, and class ordering.
 
 ---
 
-## 5. Model Evaluation
+## 6. Experimental Results and Evaluation
 
-Model performance is evaluated using the following metrics:
-
-- Classification Accuracy
-- Precision
-- Recall
-- F1-Score
-- Training Loss
-- Validation Loss
+The research paper reports one evaluation run on 20,200 validation images.
 
 ### Recorded Validation Results
 
-| Metric | Result |
-|---|---:|
-| Validation Accuracy | 61.09% |
-| Weighted Precision | 61.51% |
-| Weighted Recall | 61.09% |
-| Weighted F1-Score | 60.86% |
-| Validation Images | 20,200 |
-| Food Categories | 101 |
+| Metric                  | Recorded Value |
+| ----------------------- | -------------: |
+| Validation Images       |         20,200 |
+| Food Categories         |            101 |
+| Classification Accuracy |         61.09% |
+| Weighted Precision      |         61.51% |
+| Weighted Recall         |         61.09% |
+| Weighted F1-Score       |         60.86% |
 
-These values describe a recorded validation experiment. They are not independent benchmark results or a claim of clinical accuracy.
+These are the values documented for one validation experiment. They are not an independently verified benchmark result or a guarantee of real-world classification accuracy.
 
-The repository also includes model evaluation scripts and experimental analysis files.
+### Separate Training History
+
+A separate five-epoch training history records:
+
+- Epoch 4 validation accuracy: approximately 48.03%.
+- Epoch 5 validation accuracy: approximately 47.78%.
+
+The available project record does not establish that the separate training history and the 61.09% evaluation result used the same checkpoint and preprocessing configuration.
+
+For this reason, they are reported separately rather than combined as a single performance history.
+
+### Evaluation Metrics
+
+The model is assessed using:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Training and validation accuracy
+- Training and validation loss
+
+### Evaluation Limitations
+
+The current documented evaluation does not include:
+
+- A controlled comparison isolating CBAM's effect.
+- Per-class classification metrics.
+- A documented confusion matrix.
+- An independently evaluated held-out test set.
+- Measured performance on diverse real-world user images.
+
+These areas remain important opportunities for further research.
 
 ---
 
-## 6. Key Features
+## 7. Nutrition Estimation Method
 
-### AI-Powered Food Recognition
+After classification, the predicted food name is used to retrieve nutritional information from a local JSON mapping.
 
-- Upload food images.
-- Classify food using the trained Deep Learning model.
-- Display predicted food category and prediction confidence.
-- Retrieve nutrition estimates for recognized foods.
+The application estimates nutritional values based on the portion entered by the user.
 
-### Personalized Health Profile
+### Portion-Based Calculation
 
-- User registration and secure login.
-- Store personal fitness information.
-- Calculate Body Mass Index (BMI).
-- Estimate Basal Metabolic Rate (BMR).
-- Estimate Total Daily Energy Expenditure (TDEE).
-- Determine estimated daily calorie targets.
+```text
+Estimated Nutrient =
+Reference Nutrient × (User Portion / Reference Portion)
+```
+
+For example, if the reference nutritional value is 200 kcal per 100 g, a user-entered portion of 150 g produces an estimated value of 300 kcal.
+
+The nutrition mapping includes:
+
+- Calories
+- Protein
+- Carbohydrates
+- Fat
+
+**Important:** The model predicts a food category, not the actual weight, exact recipe, ingredients, or nutritional composition of an uploaded image.
+
+Nutritional values depend on the selected food label and reference records.
+
+---
+
+## 8. Application Features
+
+The trained ML model is integrated into a full-stack application to demonstrate practical use.
+
+### AI Food Recognition
+
+- Upload a food image.
+- Predict a food category using the trained model.
+- View predicted class and available confidence scores.
+- Retrieve associated nutritional information.
+
+### User Authentication and Profile
+
+- User registration and login.
+- JWT-based authentication.
+- Individual user accounts.
+- Profile information management.
 
 ### Nutrition Tracking
 
-- Record consumed meals.
-- Monitor estimated calories and macronutrients.
-- Track daily nutritional intake.
-- Review previous meal records.
+- View estimated nutritional values.
+- Enter portion quantities.
+- Save meal records.
+- Monitor daily calorie and macronutrient intake.
+- Review meal history.
 
-### Workout and Fitness Support
+### Fitness and Wellness Interface
 
-- Generate personalized workout suggestions.
-- View fitness recommendations.
-- Track daily progress.
-- Monitor nutrition and fitness goals.
+The wider FitNourish AI application also includes fitness-oriented interface modules such as personal profiles, workout planning, and progress tracking.
 
-### Cloud-Based Application
-
-- React-based web interface.
-- FastAPI model inference backend.
-- MySQL database.
-- JWT-based user authentication.
-- Public cloud deployment.
+These application features are separate from the experimentally evaluated food classification model. The research paper does not establish clinical validation of fitness recommendations or personalized exercise planning.
 
 ---
 
-## 7. Technology Stack
+## 9. Technology Stack
 
-| Component | Technology |
-|---|---|
-| Programming Language | Python |
-| Deep Learning | TensorFlow, Keras |
-| Model Architecture | MobileNetV2 + CBAM |
-| Computer Vision | Image preprocessing, CNN-based classification |
-| Dataset | Food-101 |
-| Backend | FastAPI |
-| Frontend | React, JavaScript, Vite |
-| Database | MySQL |
-| Authentication | JWT |
-| Backend Hosting | Railway |
-| Frontend Hosting | Vercel |
-| Version Control | Git, GitHub |
+| Component            | Technology                     |
+| -------------------- | ------------------------------ |
+| Programming Language | Python                         |
+| Deep Learning        | TensorFlow, Keras              |
+| Base Model           | MobileNetV2                    |
+| Attention Mechanism  | CBAM                           |
+| Computer Vision      | CNN-based Image Classification |
+| Dataset              | Food-101                       |
+| Model Serving        | FastAPI                        |
+| Frontend             | React, JavaScript, Vite        |
+| Database             | MySQL                          |
+| Authentication       | JWT                            |
+| Frontend Deployment  | Vercel                         |
+| Backend Deployment   | Railway                        |
+| Version Control      | Git and GitHub                 |
 
 ---
 
-## 8. System Architecture
+## 10. System Architecture
 
 ```text
-                  USER
-                   |
-                   v
-           React Web Interface
-                   |
-                   v
-               FastAPI
-                   |
-          +--------+---------+
-          |                  |
-          v                  v
-   Authentication      AI Prediction
-          |                  |
-          v                  v
-     MySQL Database    AE-MobileNetV2
-                             +
-                            CBAM
-                              |
-                              v
-                       Food Prediction
-                              |
-                              v
-                       Nutrition Lookup
-                              |
-                              v
-                       Results Dashboard
+                 USER
+                  |
+                  v
+           React + Vite
+            Web Interface
+                  |
+                  v
+             FastAPI API
+                  |
+          +-------+-------+
+          |               |
+          v               v
+     Authentication   Food Prediction
+          |               |
+          v               v
+     MySQL Database   TensorFlow/Keras
+                          |
+                          v
+                    MobileNetV2 + CBAM
+                          |
+                          v
+                    Predicted Food
+                          |
+                          v
+                    Nutrition Mapping
+                          |
+                          v
+                    Portion-Based Estimate
+                          |
+                          v
+                    Meal Tracking
+                          |
+                          v
+                    MySQL Database
 ```
 
-The backend manages user-related operations, prediction requests, and nutrition information.
+The frontend manages user interactions, while FastAPI provides the model inference, nutrition lookup, and meal tracking services.
 
-The trained Deep Learning model is loaded by the backend and used for food image inference.
+MySQL stores application records, and TensorFlow/Keras is used for classifier inference.
 
 ---
 
-## 9. Project Structure
+## 11. Repository Structure
 
 ```text
 AI-Fitness-Nutrition-Tracker/
@@ -259,7 +396,6 @@ AI-Fitness-Nutrition-Tracker/
 |-- backend/
 |   |-- main.py
 |   |-- auth.py
-|   |-- cbam_layer.py
 |
 |-- frontend/
 |   |-- src/
@@ -268,57 +404,81 @@ AI-Fitness-Nutrition-Tracker/
 |
 |-- models/
 |   |-- proposed/
-|       |-- ae_mobilenetv2.keras
-|       |-- ae_class_names.json
 |
 |-- data/
 |
 |-- utils/
-|   |-- database.py
 |
-|-- evaluation_results/
+|-- research/
+|   |-- training/
+|   |   |-- train_proposed.py
+|   |   |-- train_proposed_no_lambda.py
+|   |
+|   |-- evaluation/
+|   |   |-- evaluate_model.py
+|   |   |-- evaluate_ae_model.py
+|   |   |-- compare_models.py
+|   |   |-- check_model.py
+|   |
+|   |-- analysis/
+|       |-- dataset_analysis.py
+|       |-- plot_ae_history.py
 |
+|-- nutrition.py
 |-- nutrition_data.json
-|-- evaluate_ae_model.py
+|-- predict.py
 |-- requirements.txt
 |-- .python-version
 |-- .gitignore
 |-- README.md
 ```
 
-Additional scripts are included for training, model comparison, dataset analysis, and evaluation.
+### Research Scripts
+
+**Training:** Scripts for preparing and training the proposed Deep Learning model.
+
+**Evaluation:** Scripts for checking trained models, calculating evaluation metrics, and comparing model outputs.
+
+**Analysis:** Scripts related to dataset analysis and visualization of training history.
+
+The research scripts are preserved for academic analysis. Some scripts may require local datasets, model artifacts, or path adjustments when run independently.
 
 ---
 
-## 10. Local Setup
+## 12. Local Setup and Installation
 
 ### Prerequisites
 
-- Python
+- Python compatible with the project dependencies
 - Node.js and npm
 - MySQL Server
 - Git
-- A compatible environment for TensorFlow
+- TensorFlow-compatible environment
 
-### Clone Repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/HARI19092006/AI-Fitness-Nutrition-Tracker.git
 cd AI-Fitness-Nutrition-Tracker
 ```
 
-### Set Up Python Environment
+### Create Python Virtual Environment
 
-On Windows PowerShell:
+For Windows PowerShell:
 
 ```powershell
 py -m venv venv
+```
+
+### Install Python Dependencies
+
+```powershell
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### Configure Backend Environment
+### Configure Environment Variables
 
-Create a `.env` file in the project root.
+Create a `.env` file in the project root with the appropriate local values.
 
 ```dotenv
 DB_HOST=127.0.0.1
@@ -330,21 +490,23 @@ JWT_SECRET_KEY=your_secure_random_secret
 FRONTEND_ORIGINS=http://localhost:5173
 ```
 
-Create the required MySQL schema using the project's database table definitions before running database-dependent features.
+Configure the required MySQL tables and model files for your environment.
 
-**Security:** Never commit `.env`, actual passwords, or JWT secrets to GitHub.
+**Security:** Do not commit `.env`, real database passwords, authentication secrets, or personal user information.
 
-### Run FastAPI Backend
+### Start the FastAPI Backend
 
 ```powershell
 .\venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8001
 ```
 
-API documentation:
+Local API documentation:
 
-`http://127.0.0.1:8001/docs`
+[http://127.0.0.1:8001/docs](http://127.0.0.1:8001/docs)
 
-### Run React Frontend
+### Start the React Frontend
+
+Open another terminal:
 
 ```powershell
 cd frontend
@@ -352,93 +514,135 @@ npm install
 npm run dev
 ```
 
-For Windows PowerShell systems where npm scripts are restricted, use:
+If PowerShell blocks npm scripts, use:
 
 ```powershell
 npm.cmd run dev
 ```
 
-Open the local Vite URL displayed in the terminal.
+Configure the frontend API URL for the local backend as required by the Vite application, then open the URL displayed by the development server.
 
 ---
 
-## 11. Live Deployment
+## 13. Live Deployment
 
-The project is deployed using a cloud-based architecture.
+The project includes a publicly accessible web implementation.
 
-**Frontend — Vercel**
+### Frontend
 
-https://ai-fitness-nutrition-tracker.vercel.app
+**Platform:** Vercel
 
-**Backend — Railway**
+[https://ai-fitness-nutrition-tracker.vercel.app](https://ai-fitness-nutrition-tracker.vercel.app)
 
-https://ai-fitness-nutrition-tracker-production.up.railway.app
+### Backend
 
-**API Documentation**
+**Platform:** Railway
 
-https://ai-fitness-nutrition-tracker-production.up.railway.app/docs
+[https://ai-fitness-nutrition-tracker-production.up.railway.app](https://ai-fitness-nutrition-tracker-production.up.railway.app)
 
-**Database — Railway MySQL**
+### API Documentation
 
-Stores user information, fitness profiles, and meal records.
+[https://ai-fitness-nutrition-tracker-production.up.railway.app/docs](https://ai-fitness-nutrition-tracker-production.up.railway.app/docs)
 
-Cloud service availability may depend on hosting limits and account configuration.
+### Cloud Database
 
----
+**Platform:** Railway MySQL
 
-## 12. Research Publication
+The cloud database supports application records such as user accounts, profiles, and logged meals.
 
-### Research Paper
-
-**Title:** AI-Powered Personalized Fitness, Nutrition and Health Recommendation System Using ML/DL
-
-**Journal:** International Journal of Innovative Research in Technology (IJIRT)
-
-**Manuscript ID:** 209928
-
-**Publication Status:** Accepted for Publishing
-
-The research paper associated with this project has received acceptance for publication from IJIRT.
-
-The final published paper URL, volume, issue, and publication details will be added after publication is completed.
-
-**Journal Website:** https://ijirt.org/
+Deployment availability and performance depend on the hosting environment and service limits.
 
 ---
 
-## 13. Future Enhancements
+## 14. Research Limitations
 
-Potential improvements include:
+The research presents a functional prototype, but several limitations remain:
 
-- Improved food classification accuracy through additional training.
-- Better recognition of regional and Indian food categories.
-- Food portion-size estimation from images.
-- Expanded nutritional databases.
-- More advanced personalized fitness recommendation models.
-- Mobile application development.
-- Improved real-time progress analysis.
-- Model optimization for lower-memory deployment.
+1. Similar-looking food categories may be misclassified.
+2. The recorded validation accuracy does not establish reliable identification across all real-world conditions.
+3. Nutritional values depend on a local mapping and user-entered portion quantities.
+4. Image classification does not determine exact meal weight.
+5. The system does not identify recipe ingredients or cooking methods.
+6. A controlled CBAM ablation study has not been reported.
+7. Separate training and evaluation runs require standardized checkpoints and preprocessing for reproducibility.
+8. The existing research does not include a clinical validation or user acceptance study.
 
----
-
-## 14. Disclaimer
-
-This system is intended for educational, research, and general wellness purposes.
-
-Food recognition predictions and nutritional information are estimates. They should not be treated as medical diagnoses, professional dietary prescriptions, or precise laboratory nutritional measurements.
+These limitations guide future experimentation and development.
 
 ---
 
-## 15. Author
+## 15. Future Research and Enhancements
 
-**Harish Kumar V**
+Planned research directions include:
 
-B.Tech — Computer Science and Engineering
-
-**Research Areas:** Machine Learning, Deep Learning, Computer Vision, Artificial Intelligence
-
-**GitHub:** https://github.com/HARI19092006
+- Standardizing final checkpoints and inference preprocessing.
+- Performing controlled MobileNetV2 and MobileNetV2-CBAM comparisons.
+- Evaluating performance on a held-out test set.
+- Generating per-class classification reports and confusion matrices.
+- Improving recognition of Indian and regional foods.
+- Expanding nutritional mapping coverage.
+- Supporting user correction of inaccurate predictions.
+- Investigating food portion estimation.
+- Evaluating images captured under different real-world conditions.
+- Optimizing model size and deployment performance.
+- Developing and evaluating additional personalized fitness features.
 
 ---
 
-**FitNourish AI — Combining Deep Learning Research with Practical Personalized Nutrition and Fitness Tracking.**
+## 16. Academic and Research Acknowledgment
+
+This work was developed in the Department of Computer Science and Engineering at SRM Institute of Science and Technology, Ramapuram, Chennai.
+
+We acknowledge **Dr. A. Ranjith Kumar**, Associate Professor, for his academic guidance and support throughout the project.
+
+The research integrates deep learning-based image classification with a practical nutrition tracking workflow.
+
+---
+
+## 17. Disclaimer
+
+FitNourish AI is intended for educational, academic research, and general wellness purposes.
+
+Classification outputs and nutritional estimates may contain inaccuracies. The application is not intended to replace professional medical, nutritional, or dietary advice.
+
+---
+## 18. Project Contributors
+
+### Project Lead & Lead ML Researcher
+
+**Harish Kumar V**  
+*Project Lead | Lead ML Researcher | Full-Stack Developer*
+
+Led the end-to-end development and research implementation of FitNourish AI, from model experimentation to deployment of the complete application.
+
+**Key Contributions:**
+- Project conceptualization, planning, and technical architecture.
+- Food-101 dataset preparation and preprocessing.
+- MobileNetV2 + CBAM model development, training, and evaluation.
+- Research methodology, experimentation, analysis, and paper preparation.
+- Nutrition estimation and food recognition integration.
+- FastAPI backend development and MySQL database integration.
+- React frontend development and user authentication.
+- Deployment and integration using Railway, Vercel, and GitHub.
+
+### Research Team Members
+
+- **Deepakram P** — Research Team Member
+- **Srinanthan S** — Research Team Member
+
+### Academic Guide & Research Co-author
+
+**Dr. A. Ranjith Kumar**  
+Associate Professor  
+Department of Computer Science and Engineering  
+SRM Institute of Science and Technology, Ramapuram, Chennai
+
+### Research Paper Authors
+
+Deepakram P · A. Ranjith Kumar · Harish Kumar V · Srinanthan S
+
+---
+
+**Project Repository:** https://github.com/HARI19092006/AI-Fitness-Nutrition-Tracker
+
+**Live Application:** https://ai-fitness-nutrition-tracker.vercel.app
