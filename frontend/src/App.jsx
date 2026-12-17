@@ -3,9 +3,12 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import './Auth.css'
 
+
 const API_URL = (
-  import.meta.env.VITE_API_URL || 'http://127.0.0.1:8001'
+  import.meta.env.VITE_API_URL ||
+  'https://ai-fitness-nutrition-tracker-production.up.railway.app'
 ).replace(/\/$/, '')
+
 
 const AUTH_KEY = 'fitnourish-token'
 
